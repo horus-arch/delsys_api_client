@@ -1,0 +1,18 @@
+build*/
+install/
+log/
+.vscode/
+.idea/
+*.trace
+performance_results/
+bridge/bin/
+bridge/obj/
+# Nothing of Delsys belongs here: not its library, and not your key and licence.
+*.nupkg
+*.dll
+*.so*
+*.lic
+*.key
+*key*.txt
+*licen[cs]e*.txt
+*licen[cs]e*.xml

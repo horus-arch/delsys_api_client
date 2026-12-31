@@ -1,0 +1,27 @@
+<!-- The bridge: a small .NET program. tools/build_bridge.sh builds it. -->
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <AssemblyName>delsys_api_bridge</AssemblyName>
+    <RootNamespace>DelsysApiBridge</RootNamespace>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <!-- Without this list .NET looks for every library in the folder of the program: the script puts them there. -->
+    <GenerateDependencyFile>false</GenerateDependencyFile>
+    <!-- The libraries of Delsys were built with a newer version of a part of .NET. -->
+    <MSBuildWarningsAsMessages>MSB3277</MSBuildWarningsAsMessages>
+  </PropertyGroup>
+
+  <!-- DelsysLibraries is the folder with the libraries of Delsys. The script gives it. -->
+  <ItemGroup>
+    <Reference Include="$(DelsysLibraries)/DelsysAPI.dll" Private="false" />
+    <Reference Include="$(DelsysLibraries)/Microsoft.Extensions.Logging.Abstractions.dll" Private="false" />
+    <Reference Include="$(DelsysLibraries)/Signals.dll" Private="false" />
+    <Reference Include="$(DelsysLibraries)/Stateless.dll" Private="false" />
+  </ItemGroup>
+
+</Project>
